@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
 /** Applies the saved (or system) theme before first paint to avoid a flash. */
 const themeInit = `try{var t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`;
+
+/** Registers the PWA service worker once the page is loaded, so installed
+ *  users get an offline-capable app shell. Safe on every visit (a repeat
+ *  register just returns the existing registration). */
+const swRegister = `if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}`;
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -27,6 +32,21 @@ export const metadata: Metadata = {
   title: "BOC Ortho-K Trial Lens Calculator",
   description:
     "Breath-O Correct Ortho-K calculator for selecting initial trial lenses from keratometry and refraction data.",
+  applicationName: "BOC Ortho-K",
+  appleWebApp: {
+    capable: true,
+    title: "BOC Ortho-K",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2a5193" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+  ],
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -42,6 +62,7 @@ export default function RootLayout({
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: swRegister }} />
         {children}
       </body>
     </html>
