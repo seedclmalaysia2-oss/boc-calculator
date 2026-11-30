@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { CalcResult, Eye, EyeInput, Unit } from "@/lib/types";
 import {
   DIAMETERS,
@@ -217,6 +218,17 @@ export function KeratometryPanel({
     );
   };
 
+  // Axes and eccentricity are optional — collapsed by default, auto-expanded
+  // when any of those fields already carry a value.
+  const hasOptionalData = [re, le].some(
+    (e) =>
+      e.flatAxis.trim() !== "" ||
+      e.steepAxis.trim() !== "" ||
+      e.eccentricity.trim() !== "",
+  );
+  const [showOptional, setShowOptional] = useState(hasOptionalData);
+  const optionalOpen = showOptional || hasOptionalData;
+
   const unitMismatch =
     looksLikeWrongUnit(re, unit) || looksLikeWrongUnit(le, unit);
   const otherUnit: Unit = unit === "mm" ? "d" : "mm";
@@ -242,31 +254,51 @@ export function KeratometryPanel({
         re={kCell("re", "flatK", T.flatK)}
         le={kCell("le", "flatK", T.flatK)}
       />
-      <FieldRow
-        label={T.flatKAxis}
-        re={axisCell("re", "flatAxis", T.flatKAxis)}
-        le={axisCell("le", "flatAxis", T.flatKAxis)}
-      />
+      {optionalOpen && (
+        <FieldRow
+          label={T.flatKAxis}
+          re={axisCell("re", "flatAxis", T.flatKAxis)}
+          le={axisCell("le", "flatAxis", T.flatKAxis)}
+        />
+      )}
       <FieldRow
         label={T.steepK}
         re={kCell("re", "steepK", T.steepK)}
         le={kCell("le", "steepK", T.steepK)}
       />
-      <FieldRow
-        label={T.steepKAxis}
-        re={axisCell("re", "steepAxis", T.steepKAxis)}
-        le={axisCell("le", "steepAxis", T.steepKAxis)}
-      />
+      {optionalOpen && (
+        <FieldRow
+          label={T.steepKAxis}
+          re={axisCell("re", "steepAxis", T.steepKAxis)}
+          le={axisCell("le", "steepAxis", T.steepKAxis)}
+        />
+      )}
       <FieldRow
         label={T.hvid}
         re={hvidCell("re")}
         le={hvidCell("le")}
       />
-      <FieldRow
-        label={T.eccentricity}
-        re={eccentricityCell("re")}
-        le={eccentricityCell("le")}
-      />
+      {optionalOpen && (
+        <FieldRow
+          label={T.eccentricity}
+          re={eccentricityCell("re")}
+          le={eccentricityCell("le")}
+        />
+      )}
+      <div className="mt-1.5 flex justify-center">
+        <button
+          type="button"
+          onClick={() => setShowOptional((v) => !v)}
+          disabled={locked || hasOptionalData}
+          aria-expanded={optionalOpen}
+          className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink3 transition-colors hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <span aria-hidden className="font-mono text-[13px] leading-none">
+            {optionalOpen ? "−" : "+"}
+          </span>
+          {optionalOpen ? T.hideOptionalFields : T.showOptionalFields}
+        </button>
+      </div>
       <FieldRow
         label={T.closestDiameter}
         re={diameterCell("re")}

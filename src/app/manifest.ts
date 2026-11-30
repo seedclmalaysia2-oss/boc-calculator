@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Required so the manifest route is prerendered under `output: "export"`.
+export const dynamic = "force-static";
+
 /**
  * Web app manifest — makes the calculator installable as a PWA on Android
  * (Chrome offers "Install app" → produces a real launcher icon and opens
