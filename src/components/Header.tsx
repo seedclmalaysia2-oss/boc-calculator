@@ -76,9 +76,14 @@ export function Header({
             <span className="print:hidden">{T.appTitle}</span>
             <span className="hidden print:inline">{T.printTitle}</span>
           </h1>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b9c8e2] sm:text-[11.5px] sm:tracking-[0.17em]">
-            {T.appSubtitle}
-          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b9c8e2] sm:text-[11.5px] sm:tracking-[0.17em]">
+              {T.appSubtitle}
+            </p>
+            <span className="inline-flex items-center rounded-full border border-amber-200/50 bg-amber-200/15 px-2 py-[2px] font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-amber-100 sm:text-[10px]">
+              {T.educationalBadge}
+            </span>
+          </div>
         </div>
       </div>
       <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 pt-3.5 sm:justify-end sm:gap-4 sm:border-t-0 sm:pt-0">
