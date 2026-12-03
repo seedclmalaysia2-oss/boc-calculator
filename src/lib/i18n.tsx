@@ -210,9 +210,11 @@ const en = {
   // ---- Disclaimer ------------------------------------------------------
   disclaimerTitle: "Disclaimer",
   disclaimerItems: [
-    "This calculator is not intended to determine final lens specifications; it does not account for topography images reflecting the actual eye condition before or after fitting BOC Ortho-K lenses.",
-    "It is solely for selecting initial trial lenses. Further parameter adjustments are necessary if the initial trial lens is unsuitable after the fitting process.",
-    "No data is stored, captured, or screenshotted. No information is saved on any server or location.",
+    "This calculator is intended solely as an educational and reference tool to assist eye care practitioners in estimating initial trial lens parameters for BOC Orthokeratology lenses.",
+    "The calculator does not diagnose, screen, monitor, predict, or determine any ocular condition, nor does it determine the final lens specification for any patient.",
+    "Final lens selection, fitting assessment, and all clinical decisions must be made by a qualified eye care practitioner based on professional judgment, clinical examination, corneal topography, and patient response during the fitting process.",
+    "The calculator output is a suggested starting point only and may not be suitable for a particular patient.",
+    "No patient data is stored, transmitted, or retained by the calculator.",
   ],
 
   // ---- Theme -----------------------------------------------------------
@@ -461,9 +463,11 @@ const vi: Dict = {
 
   disclaimerTitle: "Miễn trừ trách nhiệm",
   disclaimerItems: [
-    "Máy tính này không nhằm xác định thông số kính cuối cùng; nó không tính đến hình ảnh bản đồ giác mạc phản ánh tình trạng mắt thực tế trước hoặc sau khi lắp kính Ortho-K BOC.",
-    "Công cụ chỉ dùng để chọn kính thử ban đầu. Cần điều chỉnh thêm các thông số nếu kính thử ban đầu không phù hợp sau quá trình lắp.",
-    "Không có dữ liệu nào được lưu trữ, thu thập hoặc chụp màn hình. Không có thông tin nào được lưu trên bất kỳ máy chủ hay vị trí nào.",
+    "Máy tính này chỉ nhằm mục đích giáo dục và tham khảo, hỗ trợ các chuyên gia chăm sóc mắt trong việc ước tính thông số kính thử ban đầu cho kính Ortho-K BOC.",
+    "Máy tính không chẩn đoán, sàng lọc, theo dõi, dự đoán hoặc xác định bất kỳ tình trạng mắt nào, cũng không xác định thông số kính cuối cùng cho bất kỳ bệnh nhân nào.",
+    "Việc lựa chọn kính cuối cùng, đánh giá lắp kính và mọi quyết định lâm sàng phải được thực hiện bởi chuyên gia chăm sóc mắt đủ chuyên môn, dựa trên phán đoán chuyên môn, khám lâm sàng, bản đồ giác mạc và phản ứng của bệnh nhân trong quá trình lắp kính.",
+    "Kết quả của máy tính chỉ là điểm khởi đầu được đề xuất và có thể không phù hợp với một bệnh nhân cụ thể.",
+    "Không có dữ liệu bệnh nhân nào được máy tính lưu trữ, truyền tải hoặc giữ lại.",
   ],
 
   toggleDarkMode: "Bật/tắt chế độ tối",
@@ -709,9 +713,11 @@ const id: Dict = {
 
   disclaimerTitle: "Penafian",
   disclaimerItems: [
-    "Kalkulator ini tidak dimaksudkan untuk menentukan spesifikasi lensa akhir; kalkulator ini tidak memperhitungkan citra topografi yang mencerminkan kondisi mata sebenarnya sebelum atau sesudah pemasangan lensa Ortho-K BOC.",
-    "Alat ini hanya untuk memilih lensa coba awal. Penyesuaian parameter lebih lanjut diperlukan jika lensa coba awal tidak sesuai setelah proses fitting.",
-    "Tidak ada data yang disimpan, ditangkap, atau di-screenshot. Tidak ada informasi yang disimpan di server atau lokasi mana pun.",
+    "Kalkulator ini dimaksudkan semata-mata sebagai alat edukasi dan referensi untuk membantu praktisi perawatan mata dalam memperkirakan parameter lensa coba awal untuk lensa BOC Orthokeratology.",
+    "Kalkulator ini tidak mendiagnosis, menyaring, memantau, memprediksi, atau menentukan kondisi okular apa pun, dan juga tidak menentukan spesifikasi lensa akhir untuk pasien mana pun.",
+    "Pemilihan lensa akhir, penilaian fitting, dan semua keputusan klinis harus dibuat oleh praktisi perawatan mata yang memenuhi syarat berdasarkan penilaian profesional, pemeriksaan klinis, topografi kornea, dan respons pasien selama proses fitting.",
+    "Hasil kalkulator hanya merupakan titik awal yang disarankan dan mungkin tidak sesuai untuk pasien tertentu.",
+    "Tidak ada data pasien yang disimpan, ditransmisikan, atau dipertahankan oleh kalkulator ini.",
   ],
 
   toggleDarkMode: "Alihkan mode gelap",
@@ -957,9 +963,11 @@ const ja: Dict = {
 
   disclaimerTitle: "免責事項",
   disclaimerItems: [
-    "この計算ツールは最終的なレンズ仕様を決定することを目的としたものではなく、BOC オルソKレンズのフィッティング前後の実際の眼の状態を反映するトポグラフィー画像を考慮していません。",
-    "本ツールは初期トライアルレンズの選択のみを目的としています。フィッティングの過程で初期トライアルレンズが不適合であった場合は、さらなるパラメータの調整が必要です。",
-    "データの保存、取得、スクリーンショットは一切行われません。情報がサーバーやいかなる場所にも保存されることはありません。",
+    "本計算ツールは、眼科医療従事者がBOCオルソケラトロジーレンズの初期トライアルレンズパラメータを推定する際の、教育および参照用ツールとしてのみ提供されるものです。",
+    "本計算ツールは、いかなる眼科的状態の診断、スクリーニング、モニタリング、予測、または判定を行うものではなく、また、いかなる患者に対する最終的なレンズ仕様を決定するものでもありません。",
+    "最終的なレンズの選択、フィッティング評価、およびすべての臨床判断は、専門的判断、臨床検査、角膜トポグラフィー、およびフィッティング過程における患者の反応に基づき、資格を有する眼科医療従事者が行う必要があります。",
+    "本計算ツールの出力はあくまで推奨される開始点であり、特定の患者に適さない場合があります。",
+    "本計算ツールにより、患者データが保存、送信、または保持されることは一切ありません。",
   ],
 
   toggleDarkMode: "ダークモードの切り替え",
