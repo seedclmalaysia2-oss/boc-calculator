@@ -21,7 +21,7 @@ export interface Seg {
  */
 const en = {
   // ---- Header ----------------------------------------------------------
-  appTitle: "Ortho-K Trial Lens Calculator",
+  appTitle: "Starting Point Calculator",
   printTitle: "SEED BOC Ortho-K Trial Lens Recommendation",
   appSubtitle: "Initial Lens Selection Tool",
   educationalBadge: "Educational use only",
@@ -287,7 +287,7 @@ export type Dict = typeof en;
  * kept as-is — they are used untranslated in Vietnamese optometry practice.
  */
 const vi: Dict = {
-  appTitle: "Máy tính kính thử Ortho-K",
+  appTitle: "Máy tính điểm khởi đầu",
   printTitle: "Khuyến nghị kính thử Ortho-K SEED BOC",
   appSubtitle: "Công cụ chọn kính ban đầu",
   educationalBadge: "Chỉ dùng cho mục đích giáo dục",
@@ -537,7 +537,7 @@ const vi: Dict = {
  * practice.
  */
 const id: Dict = {
-  appTitle: "Kalkulator Lensa Coba Ortho-K",
+  appTitle: "Kalkulator Titik Awal",
   printTitle: "Rekomendasi Lensa Coba Ortho-K SEED BOC",
   appSubtitle: "Alat Pemilihan Lensa Awal",
   educationalBadge: "Hanya untuk tujuan edukasi",
@@ -787,7 +787,7 @@ const id: Dict = {
  * オルソK, keratometry ケラトメトリー, and "K" stays Latin.
  */
 const ja: Dict = {
-  appTitle: "オルソK トライアルレンズ計算ツール",
+  appTitle: "スターティングポイント計算ツール",
   printTitle: "SEED BOC オルソK トライアルレンズ推奨レポート",
   appSubtitle: "初期レンズ選択ツール",
   educationalBadge: "教育目的のみ",
