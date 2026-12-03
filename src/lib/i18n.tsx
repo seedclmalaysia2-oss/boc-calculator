@@ -22,7 +22,7 @@ export interface Seg {
 const en = {
   // ---- Header ----------------------------------------------------------
   appTitle: "Starting Point Calculator",
-  printTitle: "SEED BOC Ortho-K Trial Lens Recommendation",
+  printTitle: "SEED BOC Ortho-K Starting-Point Summary",
   appSubtitle: "Initial Lens Selection Tool",
   educationalBadge: "Educational use only",
   reportDate: "Report Date",
@@ -41,7 +41,7 @@ const en = {
   step2: [
     { t: "Key in the spectacle refraction data, then press " },
     { t: "Calculate", b: true },
-    { t: " to view recommended trial lenses." },
+    { t: " to view starting-point lenses from the guide." },
   ] as Seg[],
 
   // ---- Panels ----------------------------------------------------------
@@ -58,7 +58,7 @@ const en = {
   steepKAxis: "Steep K Axis",
   closestDiameter: "Closest Diameter",
   hvid: "HVID",
-  recommendedDiameterLabel: (d: string) => `Recommended: ${d}`,
+  recommendedDiameterLabel: (d: string) => `Per guide: ${d}`,
   eccentricity: "Eccentricity",
   eHigh: "High",
   eNormal: "Normal",
@@ -100,9 +100,9 @@ const en = {
   fittingCurveD: "Fitting Curve (D)",
 
   // ---- Screening table -------------------------------------------------
-  screeningTableTitle: "Shape of Cornea Effectiveness",
-  screeningRow: "Screening ≥ 39",
-  suitability: "Suitability",
+  screeningTableTitle: "Within manufacturer's fitting range",
+  screeningRow: "Flattening margin",
+  suitability: "Within guide range",
   reason: "Reason",
   screeningHead: "Flattest K − Target Power",
   yes: "Yes",
@@ -114,12 +114,12 @@ const en = {
   calculate: "Calculate",
 
   // ---- Results ---------------------------------------------------------
-  trialLensResults: "Trial Lens Results",
+  trialLensResults: "Starting-Point Output",
   printPage: "Print Page",
   downloadPdf: "Download PDF",
 
   // ---- Lens result card -----------------------------------------------
-  firstTrialLens: "1st Trial Lens",
+  firstTrialLens: "Starting-point lens (per guide)",
   fittingCurve: "Fitting Curve",
   targetPower: "Target Power",
   diameter: "Diameter",
@@ -140,21 +140,21 @@ const en = {
   ] as Seg[],
 
   // ---- Hybrid management ----------------------------------------------
-  hybridTitle: "Hybrid Myopia Management",
+  hybridTitle: "Hybrid starting-point helper",
   hybridIntro:
-    "For screening-limited candidates — each BOC lens is fitted to the maximum it can correct; the residual is carried by the spectacle top-up at the steep-K axis.",
-  hybridCtxScreening: "Screening",
+    "For margin-limited candidates — each BOC lens is fitted to the maximum it can correct; the residual is carried by the spectacle top-up at the steep-K axis.",
+  hybridCtxScreening: "Flattening margin",
   hybridCtxMid: (shortfall: string) =>
     ` — ${shortfall} D below the 39.00 minimum. Residual myopia `,
   hybridCtxEnd: ".",
-  hybridNotLimited: "Not screening-limited — no hybrid plan needed.",
+  hybridNotLimited: "Not margin-limited — no hybrid estimate needed.",
   spectacleTopup: "Spectacle Top-up",
   orthoKTargetPower: "Ortho-K Target Power",
   toricLensCylinder: "Toric Lens Cylinder",
   notOrderable: "Not orderable",
-  hybridPlanSpherical: "Hybrid Plan · Spherical",
-  hybridPlanToric: "Hybrid Plan · Toric",
-  hybridGlassesCautionTitle: "Before Prescribing the Spectacle Top-up",
+  hybridPlanSpherical: "Hybrid estimate · Spherical",
+  hybridPlanToric: "Hybrid estimate · Toric",
+  hybridGlassesCautionTitle: "Before Using the Spectacle Top-up Estimate",
   hybridGlassesCaution: [
     {
       t: "The spectacle top-up values provided are preliminary estimates and should not be used as a final prescription. ",
@@ -168,18 +168,18 @@ const en = {
       t: ", once corneal changes have settled. Always confirm the final power with an updated over-refraction before dispensing.",
     },
   ] as Seg[],
-  understandingTargetPower: "Understanding the Best Target Power",
+  understandingTargetPower: "Understanding the Target-Power Cap",
   explainerP1: [
     { t: "The ortho-K " },
     { t: "target power", b: true },
     {
-      t: " shown is the maximum the cornea can safely take — not a limit of the calculator.",
+      t: " shown is the maximum within the manufacturer's published limit — not a limit of the calculator.",
     },
   ] as Seg[],
-  explainerFormula: "Screening value = Flat K (D) + Target Power",
+  explainerFormula: "Flattening margin = Flat K (D) + Target Power",
   explainerP2: [
     {
-      t: "The cornea can only be flattened until the screening value reaches its ",
+      t: "The cornea can only be flattened until the flattening margin reaches its ",
     },
     { t: "39.00 minimum", b: true },
     { t: "; the target power is capped exactly there." },
@@ -187,7 +187,7 @@ const en = {
   explainerWhyNotDeeper: "Why not a deeper target power?",
   explainerP3: [
     {
-      t: "A deeper (more-minus) target power drops the screening value below 39.00 — over-flattening the cornea. The screening rule exists to prevent that: over-flattening risks ",
+      t: "A deeper (more-minus) target power drops the flattening margin below 39.00 — over-flattening the cornea. The margin rule exists to prevent that: over-flattening risks ",
     },
     {
       t: "high corneal pressure, SPK (superficial punctate keratitis), and poor lens wear",
@@ -224,7 +224,7 @@ const en = {
   calc: {
     allWithinRange: "All parameters within range.",
     outOfRange: "Out of range.",
-    screeningBelow: (v: string) => `Screening value ${v} is below 39.00.`,
+    screeningBelow: (v: string) => `Flattening margin ${v} is below 39.00.`,
     stdFitOutside: (ft: string) =>
       `Fitting curve ${ft} D is outside the STD range (39.00 to 47.00 D).`,
     stdTpOutside: (tp: string, ft: string, max: string, min: string) =>
@@ -258,15 +258,15 @@ const en = {
     detailedReport: "Detailed report",
     report: "Report",
     measurement: "Measurement",
-    screening: "Screening",
+    screening: "Flattening margin",
     assessment: "Assessment",
-    hybridPlan: "Hybrid Plan",
+    hybridPlan: "Hybrid estimate",
     notIndicated: "Not indicated",
-    screeningValue: "Screening value",
-    suitabilityGte: "Suitability (>= 39.00)",
-    bestTargetPower: "Best Target Power",
+    screeningValue: "Flattening margin value",
+    suitabilityGte: "Within guide range (>= 39.00)",
+    bestTargetPower: "Target-Power Cap",
     targetExplainer:
-      "The target power is the maximum the cornea can safely take - capped where the screening value reaches its 39.00 minimum (Screening = Flat K + Target Power). A deeper target power would over-flatten the cornea, risking high corneal pressure, SPK and poor lens wear. A large spectacle residual reflects a flat cornea, not a calculator limit - reducing it would need a steeper cornea, not a deeper target power.",
+      "The target power is the maximum within the manufacturer's published limit - capped where the flattening margin reaches its 39.00 minimum (Margin = Flat K + Target Power). A deeper target power would over-flatten the cornea, risking high corneal pressure, SPK and poor lens wear. A large spectacle residual reflects a flat cornea, not a calculator limit - reducing it would need a steeper cornea, not a deeper target power.",
     fittingCaption:
       "When the recommended 1st trial lens (BOC STD or BOC TD) is applied and assessed under fluorescein, a correct fit should resemble the image: the lens well-centred on the cornea, with a defined central treatment zone and an even mid-peripheral ring. Use it as the reference for an ideal initial fit.",
     hybridContext: (
@@ -275,7 +275,7 @@ const en = {
       shortfall: string,
       residual: string,
     ) =>
-      `${label}: screening ${screen} (${shortfall} D below 39.00); residual myopia ${residual} D.`,
+      `${label}: margin ${screen} (${shortfall} D below 39.00); residual myopia ${residual} D.`,
   },
 };
 
@@ -288,7 +288,7 @@ export type Dict = typeof en;
  */
 const vi: Dict = {
   appTitle: "Máy tính điểm khởi đầu",
-  printTitle: "Khuyến nghị kính thử Ortho-K SEED BOC",
+  printTitle: "Tóm tắt điểm khởi đầu Ortho-K SEED BOC",
   appSubtitle: "Công cụ chọn kính ban đầu",
   educationalBadge: "Chỉ dùng cho mục đích giáo dục",
   reportDate: "Ngày báo cáo",
@@ -306,7 +306,7 @@ const vi: Dict = {
   step2: [
     { t: "Nhập dữ liệu khúc xạ kính gọng, sau đó nhấn " },
     { t: "Tính toán", b: true },
-    { t: " để xem các kính thử được khuyến nghị." },
+    { t: " để xem các kính khởi đầu từ hướng dẫn." },
   ] as Seg[],
 
   keratometryTitle: "Đo giác mạc",
@@ -320,7 +320,7 @@ const vi: Dict = {
   steepKAxis: "Trục K cong",
   closestDiameter: "Đường kính gần nhất",
   hvid: "HVID",
-  recommendedDiameterLabel: (d: string) => `Khuyến nghị: ${d}`,
+  recommendedDiameterLabel: (d: string) => `Theo hướng dẫn: ${d}`,
   eccentricity: "Độ lệch tâm",
   eHigh: "Cao",
   eNormal: "Bình thường",
@@ -358,9 +358,9 @@ const vi: Dict = {
   conversionTitle: "Thông tin đo giác mạc — Đi-ốp",
   fittingCurveD: "Đường cong lắp (D)",
 
-  screeningTableTitle: "Hiệu quả định hình giác mạc",
-  screeningRow: "Sàng lọc ≥ 39",
-  suitability: "Mức phù hợp",
+  screeningTableTitle: "Trong phạm vi lắp kính của nhà sản xuất",
+  screeningRow: "Biên độ dẹt hoá",
+  suitability: "Trong phạm vi hướng dẫn",
   reason: "Lý do",
   screeningHead: "K dẹt nhất − Công suất mục tiêu",
   yes: "Có",
@@ -370,11 +370,11 @@ const vi: Dict = {
   inputsLocked: "Dữ liệu đã khóa — chạm để chỉnh sửa và tính lại.",
   calculate: "Tính toán",
 
-  trialLensResults: "Kết quả kính thử",
+  trialLensResults: "Kết quả điểm khởi đầu",
   printPage: "In trang",
   downloadPdf: "Tải PDF",
 
-  firstTrialLens: "Kính thử thứ 1",
+  firstTrialLens: "Kính khởi đầu (theo hướng dẫn)",
   fittingCurve: "Đường cong lắp",
   targetPower: "Công suất mục tiêu",
   diameter: "Đường kính",
@@ -393,22 +393,22 @@ const vi: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "Quản lý cận thị kết hợp",
+  hybridTitle: "Công cụ hỗ trợ điểm khởi đầu kết hợp",
   hybridIntro:
-    "Dành cho các trường hợp bị giới hạn bởi sàng lọc — mỗi kính BOC được lắp ở mức tối đa mà nó có thể điều chỉnh; phần còn lại được bù bằng kính gọng bổ sung tại trục K cong.",
-  hybridCtxScreening: "Sàng lọc",
+    "Dành cho các trường hợp bị giới hạn bởi biên độ — mỗi kính BOC được lắp ở mức tối đa mà nó có thể điều chỉnh; phần còn lại được bù bằng kính gọng bổ sung tại trục K cong.",
+  hybridCtxScreening: "Biên độ dẹt hoá",
   hybridCtxMid: (shortfall: string) =>
     ` — thấp hơn ngưỡng tối thiểu 39.00 là ${shortfall} D. Cận thị còn lại `,
   hybridCtxEnd: ".",
   hybridNotLimited:
-    "Không bị giới hạn bởi sàng lọc — không cần kế hoạch kết hợp.",
+    "Không bị giới hạn bởi biên độ — không cần ước lượng kết hợp.",
   spectacleTopup: "Bổ sung bằng kính gọng",
   orthoKTargetPower: "Công suất mục tiêu Ortho-K",
   toricLensCylinder: "Trụ kính Toric",
   notOrderable: "Không thể đặt",
-  hybridPlanSpherical: "Kế hoạch kết hợp · Cầu",
-  hybridPlanToric: "Kế hoạch kết hợp · Toric",
-  hybridGlassesCautionTitle: "Trước khi kê đơn kính gọng bổ sung",
+  hybridPlanSpherical: "Ước lượng kết hợp · Cầu",
+  hybridPlanToric: "Ước lượng kết hợp · Toric",
+  hybridGlassesCautionTitle: "Trước khi dùng ước lượng kính gọng bổ sung",
   hybridGlassesCaution: [
     {
       t: "Các giá trị bổ sung bằng kính gọng được cung cấp chỉ là ước tính sơ bộ và không nên dùng làm đơn kính cuối cùng. ",
@@ -422,18 +422,18 @@ const vi: Dict = {
       t: ", khi những thay đổi ở giác mạc đã ổn định. Luôn xác nhận công suất cuối cùng bằng phép đo khúc xạ trên kính cập nhật trước khi cấp kính.",
     },
   ] as Seg[],
-  understandingTargetPower: "Tìm hiểu về Công suất mục tiêu tốt nhất",
+  understandingTargetPower: "Tìm hiểu về giới hạn công suất mục tiêu",
   explainerP1: [
     { t: "" },
     { t: "Công suất mục tiêu", b: true },
     {
-      t: " ortho-K hiển thị là mức tối đa mà giác mạc có thể chịu được an toàn — không phải giới hạn của máy tính.",
+      t: " ortho-K hiển thị là mức tối đa trong giới hạn công bố của nhà sản xuất — không phải giới hạn của máy tính.",
     },
   ] as Seg[],
-  explainerFormula: "Giá trị sàng lọc = K dẹt (D) + Công suất mục tiêu",
+  explainerFormula: "Biên độ dẹt hoá = K dẹt (D) + Công suất mục tiêu",
   explainerP2: [
     {
-      t: "Giác mạc chỉ có thể được làm dẹt cho đến khi giá trị sàng lọc đạt ",
+      t: "Giác mạc chỉ có thể được làm dẹt cho đến khi biên độ dẹt hoá đạt ",
     },
     { t: "ngưỡng tối thiểu 39.00", b: true },
     { t: "; công suất mục tiêu được giới hạn đúng tại đó." },
@@ -441,7 +441,7 @@ const vi: Dict = {
   explainerWhyNotDeeper: "Tại sao không dùng công suất mục tiêu sâu hơn?",
   explainerP3: [
     {
-      t: "Công suất mục tiêu sâu hơn (âm hơn) làm giá trị sàng lọc tụt xuống dưới 39.00 — làm dẹt giác mạc quá mức. Quy tắc sàng lọc tồn tại để ngăn điều đó: làm dẹt quá mức có nguy cơ gây ",
+      t: "Công suất mục tiêu sâu hơn (âm hơn) làm biên độ dẹt hoá tụt xuống dưới 39.00 — làm dẹt giác mạc quá mức. Quy tắc biên độ tồn tại để ngăn điều đó: làm dẹt quá mức có nguy cơ gây ",
     },
     {
       t: "áp lực giác mạc cao, SPK (viêm giác mạc chấm nông) và đeo kính kém",
@@ -475,7 +475,7 @@ const vi: Dict = {
   calc: {
     allWithinRange: "Tất cả thông số trong phạm vi.",
     outOfRange: "Ngoài phạm vi.",
-    screeningBelow: (v: string) => `Giá trị sàng lọc ${v} thấp hơn 39.00.`,
+    screeningBelow: (v: string) => `Biên độ dẹt hoá ${v} thấp hơn 39.00.`,
     stdFitOutside: (ft: string) =>
       `Đường cong lắp ${ft} D nằm ngoài phạm vi STD (39.00 đến 47.00 D).`,
     stdTpOutside: (tp: string, ft: string, max: string, min: string) =>
@@ -509,15 +509,15 @@ const vi: Dict = {
     detailedReport: "Báo cáo chi tiết",
     report: "Báo cáo",
     measurement: "Chỉ số đo",
-    screening: "Sàng lọc",
+    screening: "Biên độ dẹt hoá",
     assessment: "Đánh giá",
-    hybridPlan: "Kế hoạch kết hợp",
+    hybridPlan: "Ước lượng kết hợp",
     notIndicated: "Không chỉ định",
-    screeningValue: "Giá trị sàng lọc",
-    suitabilityGte: "Mức phù hợp (>= 39.00)",
-    bestTargetPower: "Công suất mục tiêu tốt nhất",
+    screeningValue: "Giá trị biên độ dẹt hoá",
+    suitabilityGte: "Trong phạm vi hướng dẫn (>= 39.00)",
+    bestTargetPower: "Giới hạn công suất mục tiêu",
     targetExplainer:
-      "Công suất mục tiêu là mức tối đa mà giác mạc có thể chịu an toàn - được giới hạn tại nơi giá trị sàng lọc đạt ngưỡng tối thiểu 39.00 (Sàng lọc = K dẹt + Công suất mục tiêu). Công suất mục tiêu sâu hơn sẽ làm dẹt giác mạc quá mức, gây nguy cơ áp lực giác mạc cao, SPK và đeo kính kém. Phần dư kính gọng lớn phản ánh giác mạc dẹt, không phải giới hạn của máy tính - để giảm nó cần một giác mạc cong hơn, không phải công suất mục tiêu sâu hơn.",
+      "Công suất mục tiêu là mức tối đa trong giới hạn công bố của nhà sản xuất - được giới hạn tại nơi biên độ dẹt hoá đạt ngưỡng tối thiểu 39.00 (Biên độ = K dẹt + Công suất mục tiêu). Công suất mục tiêu sâu hơn sẽ làm dẹt giác mạc quá mức, gây nguy cơ áp lực giác mạc cao, SPK và đeo kính kém. Phần dư kính gọng lớn phản ánh giác mạc dẹt, không phải giới hạn của máy tính - để giảm nó cần một giác mạc cong hơn, không phải công suất mục tiêu sâu hơn.",
     fittingCaption:
       "Khi kính thử thứ 1 được khuyến nghị (BOC STD hoặc BOC TD) được đặt lên mắt và đánh giá dưới fluorescein, một ca lắp đúng sẽ giống với hình ảnh: kính định tâm tốt trên giác mạc, có vùng điều trị trung tâm rõ ràng và vòng giữa-ngoại vi đều. Dùng nó làm tham chiếu cho ca lắp ban đầu lý tưởng.",
     hybridContext: (
@@ -526,7 +526,7 @@ const vi: Dict = {
       shortfall: string,
       residual: string,
     ) =>
-      `${label}: sàng lọc ${screen} (thấp hơn 39.00 là ${shortfall} D); cận thị còn lại ${residual} D.`,
+      `${label}: biên độ ${screen} (thấp hơn 39.00 là ${shortfall} D); cận thị còn lại ${residual} D.`,
   },
 };
 
@@ -538,7 +538,7 @@ const vi: Dict = {
  */
 const id: Dict = {
   appTitle: "Kalkulator Titik Awal",
-  printTitle: "Rekomendasi Lensa Coba Ortho-K SEED BOC",
+  printTitle: "Ringkasan Titik Awal Ortho-K SEED BOC",
   appSubtitle: "Alat Pemilihan Lensa Awal",
   educationalBadge: "Hanya untuk tujuan edukasi",
   reportDate: "Tanggal Laporan",
@@ -556,7 +556,7 @@ const id: Dict = {
   step2: [
     { t: "Masukkan data refraksi kacamata, lalu tekan " },
     { t: "Hitung", b: true },
-    { t: " untuk melihat lensa coba yang direkomendasikan." },
+    { t: " untuk melihat lensa titik awal dari panduan." },
   ] as Seg[],
 
   keratometryTitle: "Keratometri",
@@ -570,7 +570,7 @@ const id: Dict = {
   steepKAxis: "Aksis K Curam",
   closestDiameter: "Diameter Terdekat",
   hvid: "HVID",
-  recommendedDiameterLabel: (d: string) => `Direkomendasikan: ${d}`,
+  recommendedDiameterLabel: (d: string) => `Per panduan: ${d}`,
   eccentricity: "Eksentrisitas",
   eHigh: "Tinggi",
   eNormal: "Normal",
@@ -608,9 +608,9 @@ const id: Dict = {
   conversionTitle: "Informasi Keratometri — Dioptri",
   fittingCurveD: "Kurva Fitting (D)",
 
-  screeningTableTitle: "Efektivitas Bentuk Kornea",
-  screeningRow: "Skrining ≥ 39",
-  suitability: "Kesesuaian",
+  screeningTableTitle: "Dalam rentang fitting produsen",
+  screeningRow: "Margin pendataran",
+  suitability: "Dalam rentang panduan",
   reason: "Alasan",
   screeningHead: "K Terdatar − Daya Target",
   yes: "Ya",
@@ -620,11 +620,11 @@ const id: Dict = {
   inputsLocked: "Data terkunci — ketuk untuk mengedit dan menghitung ulang.",
   calculate: "Hitung",
 
-  trialLensResults: "Hasil Lensa Coba",
+  trialLensResults: "Output Titik Awal",
   printPage: "Cetak Halaman",
   downloadPdf: "Unduh PDF",
 
-  firstTrialLens: "Lensa Coba ke-1",
+  firstTrialLens: "Lensa titik awal (per panduan)",
   fittingCurve: "Kurva Fitting",
   targetPower: "Daya Target",
   diameter: "Diameter",
@@ -643,22 +643,22 @@ const id: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "Manajemen Miopia Hibrida",
+  hybridTitle: "Alat bantu titik awal hibrida",
   hybridIntro:
-    "Untuk kandidat yang dibatasi skrining — setiap lensa BOC dipasang pada maksimum yang dapat dikoreksinya; sisanya ditanggung oleh tambahan kacamata pada aksis K Curam.",
-  hybridCtxScreening: "Skrining",
+    "Untuk kandidat yang dibatasi margin — setiap lensa BOC dipasang pada maksimum yang dapat dikoreksinya; sisanya ditanggung oleh tambahan kacamata pada aksis K Curam.",
+  hybridCtxScreening: "Margin pendataran",
   hybridCtxMid: (shortfall: string) =>
     ` — ${shortfall} D di bawah minimum 39.00. Miopia sisa `,
   hybridCtxEnd: ".",
   hybridNotLimited:
-    "Tidak dibatasi skrining — tidak perlu rencana hibrida.",
+    "Tidak dibatasi margin — tidak perlu estimasi hibrida.",
   spectacleTopup: "Tambahan Kacamata",
   orthoKTargetPower: "Daya Target Ortho-K",
   toricLensCylinder: "Silinder Lensa Toric",
   notOrderable: "Tidak dapat dipesan",
-  hybridPlanSpherical: "Rencana Hibrida · Sferis",
-  hybridPlanToric: "Rencana Hibrida · Toric",
-  hybridGlassesCautionTitle: "Sebelum Meresepkan Tambahan Kacamata",
+  hybridPlanSpherical: "Estimasi Hibrida · Sferis",
+  hybridPlanToric: "Estimasi Hibrida · Toric",
+  hybridGlassesCautionTitle: "Sebelum Menggunakan Estimasi Tambahan Kacamata",
   hybridGlassesCaution: [
     {
       t: "Nilai tambahan kacamata yang diberikan adalah perkiraan awal dan tidak boleh digunakan sebagai resep akhir. ",
@@ -672,18 +672,18 @@ const id: Dict = {
       t: ", ketika perubahan kornea sudah mereda. Selalu konfirmasikan daya akhir dengan over-refraction terbaru sebelum memberikan kacamata.",
     },
   ] as Seg[],
-  understandingTargetPower: "Memahami Daya Target Terbaik",
+  understandingTargetPower: "Memahami Batas Daya Target",
   explainerP1: [
     { t: "" },
     { t: "Daya target", b: true },
     {
-      t: " ortho-K yang ditampilkan adalah maksimum yang dapat ditanggung kornea dengan aman — bukan batas kalkulator.",
+      t: " ortho-K yang ditampilkan adalah maksimum dalam batas yang dipublikasikan produsen — bukan batas kalkulator.",
     },
   ] as Seg[],
-  explainerFormula: "Nilai skrining = K Datar (D) + Daya Target",
+  explainerFormula: "Margin pendataran = K Datar (D) + Daya Target",
   explainerP2: [
     {
-      t: "Kornea hanya dapat didatarkan hingga nilai skrining mencapai ",
+      t: "Kornea hanya dapat didatarkan hingga margin pendataran mencapai ",
     },
     { t: "minimum 39.00", b: true },
     { t: "; daya target dibatasi tepat di titik itu." },
@@ -691,7 +691,7 @@ const id: Dict = {
   explainerWhyNotDeeper: "Mengapa tidak daya target yang lebih dalam?",
   explainerP3: [
     {
-      t: "Daya target yang lebih dalam (lebih minus) menurunkan nilai skrining di bawah 39.00 — mendatarkan kornea secara berlebihan. Aturan skrining ada untuk mencegah hal itu: pendataran berlebihan berisiko menyebabkan ",
+      t: "Daya target yang lebih dalam (lebih minus) menurunkan margin pendataran di bawah 39.00 — mendatarkan kornea secara berlebihan. Aturan margin ada untuk mencegah hal itu: pendataran berlebihan berisiko menyebabkan ",
     },
     {
       t: "tekanan kornea tinggi, SPK (superficial punctate keratitis), dan pemakaian lensa yang buruk",
@@ -725,7 +725,7 @@ const id: Dict = {
   calc: {
     allWithinRange: "Semua parameter dalam rentang.",
     outOfRange: "Di luar rentang.",
-    screeningBelow: (v: string) => `Nilai skrining ${v} di bawah 39.00.`,
+    screeningBelow: (v: string) => `Margin pendataran ${v} di bawah 39.00.`,
     stdFitOutside: (ft: string) =>
       `Kurva fitting ${ft} D berada di luar rentang STD (39.00 hingga 47.00 D).`,
     stdTpOutside: (tp: string, ft: string, max: string, min: string) =>
@@ -759,15 +759,15 @@ const id: Dict = {
     detailedReport: "Laporan terperinci",
     report: "Laporan",
     measurement: "Pengukuran",
-    screening: "Skrining",
+    screening: "Margin pendataran",
     assessment: "Penilaian",
-    hybridPlan: "Rencana Hibrida",
+    hybridPlan: "Estimasi Hibrida",
     notIndicated: "Tidak diindikasikan",
-    screeningValue: "Nilai skrining",
-    suitabilityGte: "Kesesuaian (>= 39.00)",
-    bestTargetPower: "Daya Target Terbaik",
+    screeningValue: "Nilai margin pendataran",
+    suitabilityGte: "Dalam rentang panduan (>= 39.00)",
+    bestTargetPower: "Batas Daya Target",
     targetExplainer:
-      "Daya target adalah maksimum yang dapat ditanggung kornea dengan aman - dibatasi pada titik di mana nilai skrining mencapai minimum 39.00 (Skrining = K Datar + Daya Target). Daya target yang lebih dalam akan mendatarkan kornea secara berlebihan, berisiko menyebabkan tekanan kornea tinggi, SPK, dan pemakaian lensa yang buruk. Sisa kacamata yang besar mencerminkan kornea yang datar, bukan batas kalkulator - menguranginya memerlukan kornea yang lebih curam, bukan daya target yang lebih dalam.",
+      "Daya target adalah maksimum dalam batas yang dipublikasikan produsen - dibatasi pada titik di mana margin pendataran mencapai minimum 39.00 (Margin = K Datar + Daya Target). Daya target yang lebih dalam akan mendatarkan kornea secara berlebihan, berisiko menyebabkan tekanan kornea tinggi, SPK, dan pemakaian lensa yang buruk. Sisa kacamata yang besar mencerminkan kornea yang datar, bukan batas kalkulator - menguranginya memerlukan kornea yang lebih curam, bukan daya target yang lebih dalam.",
     fittingCaption:
       "Ketika lensa coba ke-1 yang direkomendasikan (BOC STD atau BOC TD) dipasang dan dinilai di bawah fluorescein, fitting yang benar akan menyerupai gambar: lensa terpusat dengan baik pada kornea, dengan zona perawatan sentral yang jelas dan cincin mid-perifer yang merata. Gunakan sebagai referensi untuk fitting awal yang ideal.",
     hybridContext: (
@@ -776,7 +776,7 @@ const id: Dict = {
       shortfall: string,
       residual: string,
     ) =>
-      `${label}: skrining ${screen} (${shortfall} D di bawah 39.00); miopia sisa ${residual} D.`,
+      `${label}: margin ${screen} (${shortfall} D di bawah 39.00); miopia sisa ${residual} D.`,
   },
 };
 
@@ -788,7 +788,7 @@ const id: Dict = {
  */
 const ja: Dict = {
   appTitle: "スターティングポイント計算ツール",
-  printTitle: "SEED BOC オルソK トライアルレンズ推奨レポート",
+  printTitle: "SEED BOC オルソK スターティングポイント要約",
   appSubtitle: "初期レンズ選択ツール",
   educationalBadge: "教育目的のみ",
   reportDate: "レポート日付",
@@ -806,7 +806,7 @@ const ja: Dict = {
   step2: [
     { t: "眼鏡の屈折データを入力し、" },
     { t: "計算", b: true },
-    { t: " を押すと推奨トライアルレンズが表示されます。" },
+    { t: " を押すとガイドに基づくスターティングポイントのレンズが表示されます。" },
   ] as Seg[],
 
   keratometryTitle: "ケラトメトリー",
@@ -820,7 +820,7 @@ const ja: Dict = {
   steepKAxis: "スティープK 軸",
   closestDiameter: "最も近い直径",
   hvid: "HVID",
-  recommendedDiameterLabel: (d: string) => `推奨: ${d}`,
+  recommendedDiameterLabel: (d: string) => `ガイド基準: ${d}`,
   eccentricity: "離心率",
   eHigh: "高",
   eNormal: "標準",
@@ -858,9 +858,9 @@ const ja: Dict = {
   conversionTitle: "ケラトメトリー情報 — ジオプター",
   fittingCurveD: "フィッティングカーブ (D)",
 
-  screeningTableTitle: "角膜形状の有効性",
-  screeningRow: "スクリーニング ≥ 39",
-  suitability: "適合性",
+  screeningTableTitle: "メーカーのフィッティング範囲内",
+  screeningRow: "フラット化マージン",
+  suitability: "ガイド範囲内",
   reason: "理由",
   screeningHead: "最もフラットなK − 目標度数",
   yes: "はい",
@@ -870,11 +870,11 @@ const ja: Dict = {
   inputsLocked: "入力はロックされています — タップして編集・再計算します。",
   calculate: "計算",
 
-  trialLensResults: "トライアルレンズの結果",
+  trialLensResults: "スターティングポイント出力",
   printPage: "ページを印刷",
   downloadPdf: "PDF をダウンロード",
 
-  firstTrialLens: "第1トライアルレンズ",
+  firstTrialLens: "スターティングポイントレンズ（ガイド基準）",
   fittingCurve: "フィッティングカーブ",
   targetPower: "目標度数",
   diameter: "直径",
@@ -893,22 +893,22 @@ const ja: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "ハイブリッド近視管理",
+  hybridTitle: "ハイブリッド スターティングポイント補助",
   hybridIntro:
-    "スクリーニングにより制限される症例向け — 各 BOC レンズは矯正できる最大限までフィッティングされ、残余はスティープK軸での眼鏡による追加矯正で補われます。",
-  hybridCtxScreening: "スクリーニング",
+    "マージンにより制限される症例向け — 各 BOC レンズは矯正できる最大限までフィッティングされ、残余はスティープK軸での眼鏡による追加矯正で補われます。",
+  hybridCtxScreening: "フラット化マージン",
   hybridCtxMid: (shortfall: string) =>
     ` — 39.00 の最小値を ${shortfall} D 下回っています。残余近視 `,
   hybridCtxEnd: "。",
   hybridNotLimited:
-    "スクリーニングによる制限なし — ハイブリッドプランは不要です。",
+    "マージンによる制限なし — ハイブリッド推定は不要です。",
   spectacleTopup: "眼鏡による追加矯正",
   orthoKTargetPower: "オルソK 目標度数",
   toricLensCylinder: "トーリックレンズ円柱",
   notOrderable: "発注不可",
-  hybridPlanSpherical: "ハイブリッドプラン · 球面",
-  hybridPlanToric: "ハイブリッドプラン · トーリック",
-  hybridGlassesCautionTitle: "眼鏡による追加矯正を処方する前に",
+  hybridPlanSpherical: "ハイブリッド推定 · 球面",
+  hybridPlanToric: "ハイブリッド推定 · トーリック",
+  hybridGlassesCautionTitle: "眼鏡による追加矯正の推定を使用する前に",
   hybridGlassesCaution: [
     {
       t: "提供される眼鏡による追加矯正の値は暫定的な目安であり、最終的な処方として使用すべきではありません。",
@@ -922,18 +922,18 @@ const ja: Dict = {
       t: "、角膜の変化が落ち着いてから検討してください。処方前には必ず、最新のオーバーレフラクションで最終度数を確認してください。",
     },
   ] as Seg[],
-  understandingTargetPower: "最適な目標度数について",
+  understandingTargetPower: "目標度数の上限について",
   explainerP1: [
     { t: "" },
     { t: "目標度数", b: true },
     {
-      t: " として表示されるオルソKの値は、角膜が安全に受け入れられる最大限であり、計算ツールの限界ではありません。",
+      t: " として表示されるオルソKの値は、メーカーが公表する限界内の最大値であり、計算ツールの限界ではありません。",
     },
   ] as Seg[],
-  explainerFormula: "スクリーニング値 = フラットK (D) + 目標度数",
+  explainerFormula: "フラット化マージン = フラットK (D) + 目標度数",
   explainerP2: [
     {
-      t: "角膜は、スクリーニング値が",
+      t: "角膜は、フラット化マージンが",
     },
     { t: "39.00 の最小値", b: true },
     { t: "に達するまでしか平坦化できません。目標度数はちょうどその点で制限されます。" },
@@ -941,7 +941,7 @@ const ja: Dict = {
   explainerWhyNotDeeper: "なぜより深い目標度数にしないのですか？",
   explainerP3: [
     {
-      t: "より深い（よりマイナスの）目標度数はスクリーニング値を 39.00 未満に下げ、角膜を過度に平坦化します。スクリーニングのルールはそれを防ぐために存在します。過度の平坦化は、",
+      t: "より深い（よりマイナスの）目標度数はフラット化マージンを 39.00 未満に下げ、角膜を過度に平坦化します。マージンのルールはそれを防ぐために存在します。過度の平坦化は、",
     },
     {
       t: "高い角膜圧、SPK（点状表層角膜炎）、レンズ装用不良",
@@ -976,7 +976,7 @@ const ja: Dict = {
     allWithinRange: "すべてのパラメータが範囲内です。",
     outOfRange: "範囲外です。",
     screeningBelow: (v: string) =>
-      `スクリーニング値 ${v} が 39.00 を下回っています。`,
+      `フラット化マージン ${v} が 39.00 を下回っています。`,
     stdFitOutside: (ft: string) =>
       `フィッティングカーブ ${ft} D は STD の範囲（39.00〜47.00 D）外です。`,
     stdTpOutside: (tp: string, ft: string, max: string, min: string) =>
@@ -1008,15 +1008,15 @@ const ja: Dict = {
     detailedReport: "詳細レポート",
     report: "レポート",
     measurement: "測定値",
-    screening: "スクリーニング",
+    screening: "フラット化マージン",
     assessment: "評価",
-    hybridPlan: "ハイブリッドプラン",
+    hybridPlan: "ハイブリッド推定",
     notIndicated: "適用外",
-    screeningValue: "スクリーニング値",
-    suitabilityGte: "適合性 (>= 39.00)",
-    bestTargetPower: "最適な目標度数",
+    screeningValue: "フラット化マージン値",
+    suitabilityGte: "ガイド範囲内 (>= 39.00)",
+    bestTargetPower: "目標度数の上限",
     targetExplainer:
-      "目標度数は角膜が安全に受け入れられる最大限であり、スクリーニング値が 39.00 の最小値に達する点で制限されます（スクリーニング = フラットK + 目標度数）。より深い目標度数は角膜を過度に平坦化し、高い角膜圧、SPK、レンズ装用不良のリスクを伴います。眼鏡の残余が大きいことは角膜が平坦であることを反映しており、計算ツールの限界ではありません。残余を減らすにはより深い目標度数ではなく、よりスティープな角膜が必要です。",
+      "目標度数はメーカーが公表する限界内の最大値であり、フラット化マージンが 39.00 の最小値に達する点で制限されます（マージン = フラットK + 目標度数）。より深い目標度数は角膜を過度に平坦化し、高い角膜圧、SPK、レンズ装用不良のリスクを伴います。眼鏡の残余が大きいことは角膜が平坦であることを反映しており、計算ツールの限界ではありません。残余を減らすにはより深い目標度数ではなく、よりスティープな角膜が必要です。",
     fittingCaption:
       "推奨される第1トライアルレンズ（BOC STD または BOC TD）を装用し、フルオレセイン下で評価した場合、正しいフィッティングは画像に似ているはずです。レンズが角膜上で良好にセンタリングされ、明確な中央トリートメントゾーンと均一な中間周辺リングが見られます。理想的な初期フィッティングの基準としてご使用ください。",
     hybridContext: (
@@ -1025,7 +1025,7 @@ const ja: Dict = {
       shortfall: string,
       residual: string,
     ) =>
-      `${label}: スクリーニング ${screen}（39.00 を ${shortfall} D 下回る）、残余近視 ${residual} D。`,
+      `${label}: マージン ${screen}（39.00 を ${shortfall} D 下回る）、残余近視 ${residual} D。`,
   },
 };
 
