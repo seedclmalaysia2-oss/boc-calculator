@@ -210,11 +210,10 @@ const en = {
   // ---- Disclaimer ------------------------------------------------------
   disclaimerTitle: "Disclaimer",
   disclaimerItems: [
-    "This calculator is intended solely as an educational and reference tool to assist eye care practitioners in estimating initial trial lens parameters for BOC Orthokeratology lenses.",
-    "The calculator does not diagnose, screen, monitor, predict, or determine any ocular condition, nor does it determine the final lens specification for any patient.",
-    "Final lens selection, fitting assessment, and all clinical decisions must be made by a qualified eye care practitioner based on professional judgment, clinical examination, corneal topography, and patient response during the fitting process.",
-    "The calculator output is a suggested starting point only and may not be suitable for a particular patient.",
-    "No patient data is stored, transmitted, or retained by the calculator.",
+    "This calculator is an educational and reference tool for eye care practitioners. It helps work out a starting point for contact lenses and should be used together with the manufacturer's product labelling and fitting guide.",
+    "It does not diagnose, screen, monitor, predict, or determine any ocular condition, and it does not set the final lens specification for any patient.",
+    "It is a helping tool, not a replacement for proper clinical training or the practitioner's own judgment. Final lens selection, fitting assessment, and all clinical decisions remain the responsibility of a qualified eye care practitioner, based on professional judgment, clinical examination, corneal topography, and the patient's response during fitting. SEED Contact Lens (M) Sdn Bhd does not prescribe contact lenses.",
+    "The output is a suggested starting point only and may not suit every patient. Lens ranges come from the manufacturers' published guides and may change, and SEED does not warrant the accuracy or completeness of the output. Please confirm parameters with SEED before ordering.",
   ],
 
   // ---- Theme -----------------------------------------------------------
@@ -463,11 +462,10 @@ const vi: Dict = {
 
   disclaimerTitle: "Miễn trừ trách nhiệm",
   disclaimerItems: [
-    "Máy tính này chỉ nhằm mục đích giáo dục và tham khảo, hỗ trợ các chuyên gia chăm sóc mắt trong việc ước tính thông số kính thử ban đầu cho kính Ortho-K BOC.",
-    "Máy tính không chẩn đoán, sàng lọc, theo dõi, dự đoán hoặc xác định bất kỳ tình trạng mắt nào, cũng không xác định thông số kính cuối cùng cho bất kỳ bệnh nhân nào.",
-    "Việc lựa chọn kính cuối cùng, đánh giá lắp kính và mọi quyết định lâm sàng phải được thực hiện bởi chuyên gia chăm sóc mắt đủ chuyên môn, dựa trên phán đoán chuyên môn, khám lâm sàng, bản đồ giác mạc và phản ứng của bệnh nhân trong quá trình lắp kính.",
-    "Kết quả của máy tính chỉ là điểm khởi đầu được đề xuất và có thể không phù hợp với một bệnh nhân cụ thể.",
-    "Không có dữ liệu bệnh nhân nào được máy tính lưu trữ, truyền tải hoặc giữ lại.",
+    "Máy tính này là công cụ giáo dục và tham khảo dành cho các chuyên gia chăm sóc mắt. Nó giúp xác định điểm khởi đầu cho kính áp tròng và phải được sử dụng cùng với nhãn sản phẩm và hướng dẫn lắp kính của nhà sản xuất.",
+    "Công cụ không chẩn đoán, sàng lọc, theo dõi, dự đoán hoặc xác định bất kỳ tình trạng mắt nào, và không ấn định thông số kính cuối cùng cho bất kỳ bệnh nhân nào.",
+    "Đây là công cụ hỗ trợ, không thay thế cho đào tạo lâm sàng bài bản hoặc phán đoán của chính người hành nghề. Việc lựa chọn kính cuối cùng, đánh giá lắp kính và mọi quyết định lâm sàng vẫn thuộc trách nhiệm của chuyên gia chăm sóc mắt đủ chuyên môn, dựa trên phán đoán chuyên môn, khám lâm sàng, bản đồ giác mạc và phản ứng của bệnh nhân trong quá trình lắp. SEED Contact Lens (M) Sdn Bhd không kê đơn kính áp tròng.",
+    "Kết quả chỉ là điểm khởi đầu được đề xuất và có thể không phù hợp với mọi bệnh nhân. Phạm vi kính dựa trên hướng dẫn do các nhà sản xuất công bố và có thể thay đổi, SEED không bảo đảm tính chính xác hoặc đầy đủ của kết quả. Vui lòng xác nhận thông số với SEED trước khi đặt hàng.",
   ],
 
   toggleDarkMode: "Bật/tắt chế độ tối",
@@ -713,11 +711,10 @@ const id: Dict = {
 
   disclaimerTitle: "Penafian",
   disclaimerItems: [
-    "Kalkulator ini dimaksudkan semata-mata sebagai alat edukasi dan referensi untuk membantu praktisi perawatan mata dalam memperkirakan parameter lensa coba awal untuk lensa BOC Orthokeratology.",
-    "Kalkulator ini tidak mendiagnosis, menyaring, memantau, memprediksi, atau menentukan kondisi okular apa pun, dan juga tidak menentukan spesifikasi lensa akhir untuk pasien mana pun.",
-    "Pemilihan lensa akhir, penilaian fitting, dan semua keputusan klinis harus dibuat oleh praktisi perawatan mata yang memenuhi syarat berdasarkan penilaian profesional, pemeriksaan klinis, topografi kornea, dan respons pasien selama proses fitting.",
-    "Hasil kalkulator hanya merupakan titik awal yang disarankan dan mungkin tidak sesuai untuk pasien tertentu.",
-    "Tidak ada data pasien yang disimpan, ditransmisikan, atau dipertahankan oleh kalkulator ini.",
+    "Kalkulator ini merupakan alat edukasi dan referensi untuk praktisi perawatan mata. Alat ini membantu menentukan titik awal untuk lensa kontak dan harus digunakan bersama pelabelan produk dan panduan fitting dari produsen.",
+    "Alat ini tidak mendiagnosis, menyaring, memantau, memprediksi, atau menentukan kondisi okular apa pun, dan tidak menetapkan spesifikasi lensa akhir untuk pasien mana pun.",
+    "Ini adalah alat bantu, bukan pengganti pelatihan klinis yang tepat atau penilaian praktisi sendiri. Pemilihan lensa akhir, penilaian fitting, dan semua keputusan klinis tetap menjadi tanggung jawab praktisi perawatan mata yang memenuhi syarat, berdasarkan penilaian profesional, pemeriksaan klinis, topografi kornea, dan respons pasien selama fitting. SEED Contact Lens (M) Sdn Bhd tidak meresepkan lensa kontak.",
+    "Hasilnya hanya merupakan titik awal yang disarankan dan mungkin tidak cocok untuk setiap pasien. Rentang lensa berasal dari panduan yang diterbitkan produsen dan dapat berubah, dan SEED tidak menjamin keakuratan atau kelengkapan hasilnya. Mohon konfirmasi parameter dengan SEED sebelum memesan.",
   ],
 
   toggleDarkMode: "Alihkan mode gelap",
@@ -963,11 +960,10 @@ const ja: Dict = {
 
   disclaimerTitle: "免責事項",
   disclaimerItems: [
-    "本計算ツールは、眼科医療従事者がBOCオルソケラトロジーレンズの初期トライアルレンズパラメータを推定する際の、教育および参照用ツールとしてのみ提供されるものです。",
-    "本計算ツールは、いかなる眼科的状態の診断、スクリーニング、モニタリング、予測、または判定を行うものではなく、また、いかなる患者に対する最終的なレンズ仕様を決定するものでもありません。",
-    "最終的なレンズの選択、フィッティング評価、およびすべての臨床判断は、専門的判断、臨床検査、角膜トポグラフィー、およびフィッティング過程における患者の反応に基づき、資格を有する眼科医療従事者が行う必要があります。",
-    "本計算ツールの出力はあくまで推奨される開始点であり、特定の患者に適さない場合があります。",
-    "本計算ツールにより、患者データが保存、送信、または保持されることは一切ありません。",
+    "本計算ツールは、眼科医療従事者向けの教育および参照用ツールです。コンタクトレンズの出発点を検討するのを支援するものであり、メーカーの製品表示およびフィッティングガイドと併せてご使用ください。",
+    "本ツールは、いかなる眼科的状態の診断、スクリーニング、モニタリング、予測、または判定を行うものではなく、また、いかなる患者に対しても最終的なレンズ仕様を定めるものではありません。",
+    "本ツールは補助的なツールであり、適切な臨床訓練や医療従事者ご自身の判断に代わるものではありません。最終的なレンズの選択、フィッティング評価、およびすべての臨床判断は、専門的判断、臨床検査、角膜トポグラフィー、およびフィッティング中の患者の反応に基づき、資格を有する眼科医療従事者の責任において行われます。SEED Contact Lens (M) Sdn Bhd はコンタクトレンズを処方するものではありません。",
+    "本ツールの出力はあくまで推奨される出発点であり、すべての患者に適するとは限りません。レンズのレンジは各メーカーが公表するガイドに基づいており、変更される可能性があります。SEED は出力の正確性や完全性を保証しません。ご注文前に必ず SEED にパラメータをご確認ください。",
   ],
 
   toggleDarkMode: "ダークモードの切り替え",
