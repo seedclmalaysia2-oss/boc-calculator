@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Calculator } from "@/components/Calculator";
 
 export const metadata: Metadata = {
-  title: "BOC Ortho-K Trial Lens Calculator — Simple",
+  title: "Starting Point Calculator — Simple",
 };
 
 /**

@@ -140,7 +140,7 @@ const en = {
   ] as Seg[],
 
   // ---- Hybrid management ----------------------------------------------
-  hybridTitle: "Hybrid starting-point helper",
+  hybridTitle: "Hybrid over-refraction estimate",
   hybridIntro:
     "For margin-limited candidates — each BOC lens is fitted to the maximum it can correct; the residual is carried by the spectacle top-up at the steep-K axis.",
   hybridCtxScreening: "Flattening margin",
@@ -393,7 +393,7 @@ const vi: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "Công cụ hỗ trợ điểm khởi đầu kết hợp",
+  hybridTitle: "Ước tính chồng khúc xạ kết hợp",
   hybridIntro:
     "Dành cho các trường hợp bị giới hạn bởi biên độ — mỗi kính BOC được lắp ở mức tối đa mà nó có thể điều chỉnh; phần còn lại được bù bằng kính gọng bổ sung tại trục K cong.",
   hybridCtxScreening: "Biên độ dẹt hoá",
@@ -643,7 +643,7 @@ const id: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "Alat bantu titik awal hibrida",
+  hybridTitle: "Estimasi over-refraksi hibrida",
   hybridIntro:
     "Untuk kandidat yang dibatasi margin — setiap lensa BOC dipasang pada maksimum yang dapat dikoreksinya; sisanya ditanggung oleh tambahan kacamata pada aksis K Curam.",
   hybridCtxScreening: "Margin pendataran",
@@ -893,7 +893,7 @@ const ja: Dict = {
     },
   ] as Seg[],
 
-  hybridTitle: "ハイブリッド スターティングポイント補助",
+  hybridTitle: "ハイブリッド オーバーリフラクション推定",
   hybridIntro:
     "マージンにより制限される症例向け — 各 BOC レンズは矯正できる最大限までフィッティングされ、残余はスティープK軸での眼鏡による追加矯正で補われます。",
   hybridCtxScreening: "フラット化マージン",

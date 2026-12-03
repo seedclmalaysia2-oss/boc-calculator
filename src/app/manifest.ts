@@ -11,10 +11,10 @@ export const dynamic = "force-static";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BOC Ortho-K Trial Lens Calculator",
-    short_name: "BOC Ortho-K",
+    name: "Starting Point Calculator",
+    short_name: "Starting Point",
     description:
-      "Breath-O Correct Ortho-K trial lens calculator — keratometry, eccentricity and refraction in, initial trial lenses out.",
+      "Educational starting-point calculator for Breath-O Correct Ortho-K lenses — keratometry, eccentricity and refraction in, starting-point lenses out.",
     start_url: "/",
     scope: "/",
     display: "standalone",

@@ -29,13 +29,13 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BOC Ortho-K Trial Lens Calculator",
+  title: "Starting Point Calculator",
   description:
-    "Breath-O Correct Ortho-K calculator for selecting initial trial lenses from keratometry and refraction data.",
-  applicationName: "BOC Ortho-K",
+    "Educational starting-point calculator for Breath-O Correct Ortho-K lenses, from keratometry and refraction data.",
+  applicationName: "Starting Point Calculator",
   appleWebApp: {
     capable: true,
-    title: "BOC Ortho-K",
+    title: "Starting Point",
     statusBarStyle: "black-translucent",
   },
 };
