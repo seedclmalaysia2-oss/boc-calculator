@@ -5,10 +5,11 @@ import "./globals.css";
 /** Applies the saved (or system) theme before first paint to avoid a flash. */
 const themeInit = `try{var t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`;
 
-/** Registers the PWA service worker once the page is loaded, so installed
- *  users get an offline-capable app shell. Safe on every visit (a repeat
- *  register just returns the existing registration). */
-const swRegister = `if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}`;
+/** Tears down any previously-installed PWA: unregisters every service
+ *  worker this origin had and clears its caches, so users who installed
+ *  the old PWA stop seeing a stale cached shell. The app is no longer
+ *  distributed as a standalone PWA. */
+const swTeardown = `if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});}if('caches' in self){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){});}`;
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -32,12 +33,6 @@ export const metadata: Metadata = {
   title: "Starting Point Calculator",
   description:
     "Educational starting-point calculator for Breath-O Correct Ortho-K lenses, from keratometry and refraction data.",
-  applicationName: "Starting Point Calculator",
-  appleWebApp: {
-    capable: true,
-    title: "Starting Point",
-    statusBarStyle: "black-translucent",
-  },
 };
 
 export const viewport: Viewport = {
@@ -62,7 +57,7 @@ export default function RootLayout({
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-        <script dangerouslySetInnerHTML={{ __html: swRegister }} />
+        <script dangerouslySetInnerHTML={{ __html: swTeardown }} />
         {children}
       </body>
     </html>

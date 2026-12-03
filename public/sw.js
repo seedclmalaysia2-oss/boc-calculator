@@ -1,47 +1,28 @@
 /*
- * Minimal service worker — caches the app shell so the installed PWA
- * launches instantly and works offline once opened. Cache is versioned;
- * bumping the CACHE constant invalidates every previous version on the
- * next activation.
+ * Self-unregistering stub. The app no longer ships as a PWA. Browsers
+ * that already have the previous service worker registered will fetch
+ * this file as their update, activate it, unregister the registration,
+ * and delete every cache so the next navigation goes straight to the
+ * network.
  */
-const CACHE = "boc-ortho-k-v1";
-const APP_SHELL = [
-  "/",
-  "/manifest.webmanifest",
-  "/icon-192.png",
-  "/icon-512.png",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP_SHELL)));
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
-      ),
-  );
-  self.clients.claim();
-});
-
-// Network-first with a cache fallback: always try the network so users
-// get fresh calculator logic, but serve the cached shell when offline.
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const clone = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, clone));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req)),
+    (async () => {
+      try {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      } catch {}
+      try {
+        await self.registration.unregister();
+      } catch {}
+      try {
+        const clients = await self.clients.matchAll();
+        clients.forEach((c) => c.navigate(c.url));
+      } catch {}
+    })(),
   );
 });
